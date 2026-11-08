@@ -102,7 +102,7 @@
 		</div>
 	</section>
 	<footer class="flex items-center justify-between border-t border-line py-6 text-sm text-faint">
-		<span>&copy; 2026 Timbers Studios Ltd</span>
+		<span>&copy; 2026 Play Hosting LTD</span>
 		{#if live.data?.updatedAt}
 			<span class="num"
 				>Updated {new Date(live.data.updatedAt).toLocaleTimeString([], {
