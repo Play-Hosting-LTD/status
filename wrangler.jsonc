@@ -14,7 +14,7 @@
 	"durable_objects": {
 		"bindings": [
 			{
-				"script_name": "__o7__name__-worker",
+				"script_name": "status-page-play-worker",
 				"class_name": "SocketObject",
 				"name": "SOCKET_OBJECT"
 			}

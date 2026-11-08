@@ -1,4 +1,14 @@
-import { trpcServer } from '$lib/server/server';
+import { fetchRequestHandler } from '@trpc/server/adapters/fetch';
+import { appRouter, createContext } from '$lib/server/trpc';
+import type { RequestHandler } from './$types';
 
-export const GET = trpcServer.handler;
-export const POST = trpcServer.handler;
+const handler: RequestHandler = (event) =>
+	fetchRequestHandler({
+		endpoint: '/api/trpc',
+		req: event.request,
+		router: appRouter,
+		createContext: () => createContext(event),
+	});
+
+export const GET = handler;
+export const POST = handler;

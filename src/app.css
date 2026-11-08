@@ -1,6 +1,114 @@
 @import 'tailwindcss';
 
-body {
-	background: var(--color-zinc-900);
-	color: white;
+@theme {
+	--font-sans: 'Outfit', ui-sans-serif, system-ui, sans-serif;
+
+	--color-bg: #121212;
+	--color-surface: #181818;
+	--color-raised: #1e1e1e;
+	--color-line: #272727;
+	--color-line-strong: #333333;
+	--color-fg: #ededed;
+	--color-muted: #a3a3a3;
+	--color-faint: #8a8a8a;
+
+	--color-gold: #eac971;
+	--color-gold-hi: #fad77b;
+	--color-gold-lo: #d2b361;
+
+	--color-ok: #5fbf6e;
+	--color-warn: #f0964d;
+	--color-bad: #ea5a50;
+	--color-info: #6fa8f2;
+	--color-idle: #5c5c5c;
+}
+
+@layer base {
+	:root {
+		color-scheme: dark;
+		accent-color: var(--color-gold);
+		scrollbar-color: var(--color-line-strong) var(--color-bg);
+	}
+
+	body {
+		background: var(--color-bg);
+		color: var(--color-fg);
+		font-family: var(--font-sans);
+		-webkit-font-smoothing: antialiased;
+	}
+
+	::selection {
+		background: color-mix(in srgb, var(--color-gold) 35%, transparent);
+		color: #fff;
+	}
+
+	:focus-visible {
+		outline: 2px solid var(--color-gold);
+		outline-offset: 2px;
+	}
+
+	a[href],
+	button:not(:disabled),
+	[role='button'],
+	label[for] {
+		cursor: pointer;
+	}
+}
+
+[aria-expanded='true'] > .chev {
+	rotate: 90deg;
+}
+.chev {
+	transition: rotate 200ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.stack {
+	isolation: isolate;
+	position: relative;
+}
+.stack::before,
+.stack::after {
+	content: '';
+	position: absolute;
+	inset-inline: 12px;
+	bottom: -6px;
+	height: 16px;
+	border: 1px solid var(--color-line);
+	border-top: 0;
+	border-radius: 0 0 14px 14px;
+	background: var(--color-surface);
+	z-index: -1;
+	transition: opacity 200ms ease-out;
+}
+.stack::after {
+	inset-inline: 24px;
+	bottom: -11px;
+	z-index: -2;
+	background: #161616;
+}
+.stack:has(> [data-open])::before,
+.stack:has(> [data-open])::after {
+	opacity: 0;
+}
+
+.fade-in {
+	animation: fade-in 300ms ease-out;
+}
+@keyframes fade-in {
+	from {
+		opacity: 0;
+	}
+}
+
+.num {
+	font-variant-numeric: tabular-nums;
+}
+
+@media (prefers-reduced-motion: reduce) {
+	*,
+	*::before,
+	*::after {
+		transition-duration: 0ms !important;
+		animation-duration: 0ms !important;
+	}
 }

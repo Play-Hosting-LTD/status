@@ -1,28 +1,6 @@
-import { createTRPCSvelte } from 'trpc-svelte-query';
-import { httpBatchLink } from '@trpc/client';
-import type { AppRouter } from '$lib/server/routes/_app';
-import { parse, stringify, uneval } from 'devalue';
-import type { inferRouterOutputs, inferRouterInputs } from '@trpc/server';
+import { createTRPCClient, httpBatchLink } from '@trpc/client';
+import type { AppRouter } from '$lib/server/trpc';
 
-export const transformer = {
-	input: {
-		serialize: (object: unknown) => stringify(object),
-		deserialize: (object: string) => parse(object),
-	},
-	output: {
-		serialize: (object: unknown) => uneval(object),
-		deserialize: (object: string) => (0, eval)(`(${object})`),
-	},
-};
-
-export const trpc = createTRPCSvelte<AppRouter>({
-	links: [
-		httpBatchLink({
-			url: '/api/trpc',
-			transformer,
-		}),
-	],
+export const trpc = createTRPCClient<AppRouter>({
+	links: [httpBatchLink({ url: '/api/trpc' })],
 });
-
-export type RouterOutput = inferRouterOutputs<AppRouter>;
-export type RouterInput = inferRouterInputs<AppRouter>;

@@ -15,5 +15,6 @@
 		"noUncheckedIndexedAccess": true,
 		"noEmit": true,
 		"isolatedModules": true
-	}
+	},
+	"include": ["src", "worker-configuration.d.ts"]
 }
