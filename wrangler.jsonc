@@ -1,0 +1,23 @@
+{
+	"$schema": "node_modules/wrangler/config-schema.json",
+	"name": "status-page-play",
+	"main": "./.svelte-kit/cloudflare/_worker.js",
+	"compatibility_date": "2025-10-14",
+	"compatibility_flags": ["nodejs_als"],
+	"observability": {
+		"enabled": true
+	},
+	"assets": {
+		"binding": "ASSETS",
+		"directory": ".svelte-kit/cloudflare"
+	},
+	"durable_objects": {
+		"bindings": [
+			{
+				"script_name": "__o7__name__-worker",
+				"class_name": "SocketObject",
+				"name": "SOCKET_OBJECT"
+			}
+		]
+	}
+}
