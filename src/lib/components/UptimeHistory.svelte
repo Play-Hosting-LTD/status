@@ -25,16 +25,20 @@
 			return { label: dayLabel(d), day, tone: dayTone(day) };
 		});
 	});
+
 	const legend = $derived([...new Map(slots.map((s) => [s.tone.name, s.tone])).values()]);
 
 	let hover = $state<number | null>(null);
 	let tipAt = $state(DAYS - 1);
+
 	$effect(() => {
 		if (hover !== null) tipAt = hover;
 	});
+
 	const tip = $derived(slots[tipAt]);
 
 	let list = $state<HTMLOListElement>();
+
 	function move(e: KeyboardEvent) {
 		const next = {
 			ArrowLeft: tipAt - 1,

@@ -11,7 +11,8 @@ export const live = $state({
 export function connect() {
 	let ws: WebSocket;
 	let retry: ReturnType<typeof setTimeout>;
-	let closed = false;
+  let closed = false;
+
 	const open = () => {
 		ws = new WebSocket(`${workerUrl}/ws`);
 		ws.onopen = () => (live.connected = true);
@@ -20,9 +21,11 @@ export function connect() {
 			live.connected = false;
 			if (!closed) retry = setTimeout(open, 3000);
 		};
-	};
+  };
+
 	open();
-	return () => {
+
+  return () => {
 		closed = true;
 		clearTimeout(retry);
 		ws.close();

@@ -8,12 +8,14 @@
 	const W = 1280;
 	const H = 630;
 	const R = W / (2 * Math.PI);
+
 	const project = ([lon, lat]: LonLat) => ({
 		x: ((lon + 168.7) / 360) * W,
 		y: 402 - R * 1.25 * Math.log(Math.tan(Math.PI / 4 + (0.4 * lat * Math.PI) / 180)),
 	});
 
 	const home = $derived(origin ? project(origin) : null);
+
 	const lines = $derived(
 		points
 			.filter(([k]) => PROBES[k])
@@ -27,6 +29,7 @@
 				return { k, ms, ...p, path, cx, cy };
 			}),
 	);
+
 	const spots = $derived(
 		lines.map((s) => {
 			const right = s.x / W <= 0.8;

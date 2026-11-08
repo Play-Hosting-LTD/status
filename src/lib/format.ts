@@ -4,7 +4,9 @@ export const plural = (n: number, word: string) => `${n} ${word}${n === 1 ? '' :
 
 export function ago(sec: number | null, now = Date.now()) {
 	if (!sec) return 'n/a';
-	const s = Math.round(sec - now / 1000);
+
+  const s = Math.round(sec - now / 1000);
+
 	for (const [unit, size] of [
 		['day', 86400],
 		['hour', 3600],
@@ -12,7 +14,8 @@ export function ago(sec: number | null, now = Date.now()) {
 	] as const) {
 		if (Math.abs(s) >= size) return rtf.format(Math.round(s / size), unit);
 	}
-	return 'just now';
+
+  return 'just now';
 }
 
 export function duration(sec: number) {
@@ -25,13 +28,15 @@ export const percent = (v: number | null, digits = 2) =>
 
 export function bits(bytesPerSec: number) {
 	const b = bytesPerSec * 8;
-	for (const [u, n] of [
+
+  for (const [u, n] of [
 		['Gbps', 1e9],
 		['Mbps', 1e6],
 		['kbps', 1e3],
 	] as const) {
 		if (b >= n) return `${(b / n).toFixed(b / n < 10 ? 1 : 0)} ${u}`;
-	}
+  }
+
 	return `${Math.round(b)} bps`;
 }
 

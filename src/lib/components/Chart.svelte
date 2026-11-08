@@ -26,11 +26,13 @@
 		const p = 10 ** Math.floor(Math.log10(v));
 		return ([1, 2, 5, 10].find((m) => m * p >= v) ?? 10) * p;
 	}
+
 	const top = $derived.by(() => {
 		const peak = Math.max(...points.flatMap((p) => series.map((s) => p[s.key])));
 		const t = nice(Math.max(peak * 1.25, cap ? cap / 100 : 1));
 		return cap ? Math.min(cap, t) : t;
 	});
+
 	function line(k: Key) {
 		const n = points.length;
 		const xs = points.map((_, i) => (i / Math.max(1, n - 1)) * W);
@@ -44,21 +46,28 @@
 			const b = d[i]!;
 			return a * b <= 0 ? 0 : (3 * (a + b)) / ((2 * (a + b)) / a + (a + b) / b) || 0;
 		});
+
 		let path = `M${xs[0]},${ys[0]}`;
+
 		for (let i = 0; i < n - 1; i++) {
 			const h = (xs[i + 1]! - xs[i]!) / 3;
 			path += `C${xs[i]! + h},${ys[i]! + m[i]! * h} ${xs[i + 1]! - h},${ys[i + 1]! - m[i + 1]! * h} ${xs[i + 1]},${ys[i + 1]}`;
 		}
+
 		return path;
 	}
+
 	let hi = $state<number | null>(null);
 	let at = $state(0);
+
 	$effect(() => {
 		if (hi !== null) at = hi;
 	});
+
 	const shown = $derived(hi === null ? points.at(-1) : points[hi]);
 	const xAt = (i: number) => (i / Math.max(1, points.length - 1)) * 100;
 	const yAt = (v: number) => 100 - (Math.min(v, top) / top) * 100;
+
 	const when = (t: number) =>
 		new Date(t < 1e12 ? t * 1000 : t).toLocaleString([], {
 			month: 'short',
@@ -66,11 +75,13 @@
 			hour: '2-digit',
 			minute: '2-digit',
 		});
+
 	function track(e: PointerEvent) {
 		const r = (e.currentTarget as HTMLElement).getBoundingClientRect();
 		const f = Math.min(1, Math.max(0, (e.clientX - r.left) / r.width));
 		hi = Math.round(f * (points.length - 1));
 	}
+
 	const area = (k: Key) => `${line(k)}L${W},${H}L0,${H}Z`;
 </script>
 

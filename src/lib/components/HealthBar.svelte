@@ -5,9 +5,11 @@
 	const { ms }: { ms: Monitor[] } = $props();
 
 	const order: Monitor['status'][] = ['up', 'maintenance', 'paused', 'down'];
+
 	const parts = $derived(
 		order.map((s) => ({ s, n: ms.filter((m) => m.status === s).length })).filter((p) => p.n),
 	);
+
 	const uptime = $derived(ms.length ? ms.reduce((a, m) => a + m.uptime, 0) / ms.length : 0);
 </script>
 
