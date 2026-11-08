@@ -1,6 +1,7 @@
 {
 	"$schema": "node_modules/wrangler/config-schema.json",
 	"name": "status-page-play",
+	"keep_vars": true,
 	"main": "./.svelte-kit/cloudflare/_worker.js",
 	"compatibility_date": "2025-10-14",
 	"compatibility_flags": ["nodejs_als"],
