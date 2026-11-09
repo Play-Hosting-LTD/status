@@ -85,7 +85,7 @@
 	const area = (k: Key) => `${line(k)}L${W},${H}L0,${H}Z`;
 </script>
 
-<figure class="rounded-2xl border border-line bg-surface p-4">
+<figure class="overflow-clip rounded-2xl border border-line bg-surface p-4">
 	<figcaption class="flex items-baseline justify-between gap-3 text-sm">
 		<span class="font-medium text-fg">{title}</span>
 		<span class="num flex gap-3">
